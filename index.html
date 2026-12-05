@@ -8,7 +8,7 @@
   <title>Austrian Airlines — Flight Operations</title>
   <meta name="description"
     content="Unofficial Austrian Airlines PTFS Flight Operations: ATC24, Event Flights, Miles & More and Academy.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=1.3.0-final">
 </head>
 
 <body>
@@ -46,6 +46,29 @@
     </div>
   </header>
 
+    <!-- NAVIGATION -->
+    <nav class="nav-strip" aria-label="Main navigation">
+      <a href="#home" data-nav="home"
+        data-i18n="nav.home" aria-current="page">Home</a>
+
+      <a href="#miles" data-nav="miles"
+        data-i18n="nav.miles">Miles &amp; More</a>
+
+      <a href="#atc24" data-nav="atc24"
+        data-i18n="nav.atc24">ATC24</a>
+
+      <a href="#events" data-nav="events"
+        data-i18n="nav.events">Event Flights</a>
+
+      <a href="#academy" data-nav="academy"
+        data-i18n="nav.academy">Academy</a>
+
+      <a href="#alliance" data-nav="alliance">Star Alliance</a>
+      <a href="#admin" data-nav="admin"
+        id="adminNavLink" class="hidden"
+        data-i18n="nav.admin">Admin</a>
+    </nav>
+
   <main id="top" class="main">
 
     <!-- HOME -->
@@ -80,35 +103,43 @@
           </div>
         </div>
       </div>
+
+      <div class="home-intro home-wrap">
+        <p class="editorial-eyebrow" data-i18n="redesign.eyebrow">YOUR JOURNEY STARTS HERE</p>
+        <h2 data-i18n="redesign.title">Discover a world of flying.</h2>
+        <p data-i18n="redesign.intro">From your first flight to your next destination, explore our flight operations and make every journey count.</p>
+        <div class="home-feature-list">
+          <a class="home-feature" href="#atc24">
+            <span class="feature-number">01</span><div><h3 data-i18n="redesign.atcTitle">Scheduled flights</h3><p data-i18n="redesign.atcText">Explore available routes and claim your next ATC24 flight.</p></div><span class="feature-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="home-feature" href="#events">
+            <span class="feature-number">02</span><div><h3 data-i18n="redesign.eventTitle">Fly together</h3><p data-i18n="redesign.eventText">Discover special events and share the skies with our community.</p></div><span class="feature-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="home-feature" href="#miles">
+            <span class="feature-number">03</span><div><h3>Miles &amp; More</h3><p data-i18n="redesign.milesText">Follow your progress and discover the next step in your pilot career.</p></div><span class="feature-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <section class="home-academy">
+        <div class="home-wrap home-split">
+          <div><p class="editorial-eyebrow">AUSTRIAN ACADEMY</p><h2 data-i18n="redesign.academyTitle">Your next chapter in aviation.</h2><p data-i18n="redesign.academyText">Develop your skills, gain qualifications and find the role that suits you — in the cockpit or on the ground.</p><a class="btn btn-primary" href="#academy" data-i18n="redesign.academyLink">Explore the Academy</a></div>
+          <div class="academy-emblem" aria-hidden="true"><span>✈</span><small>ATC24 · EVENT FLIGHTS · ATC</small></div>
+        </div>
+      </section>
+      <section class="home-alliance">
+        <div class="home-wrap home-split">
+          <div><p class="editorial-eyebrow">STAR ALLIANCE</p><h2 data-i18n="all.h0">The World Is Yours to Discover.</h2><p data-i18n="redesign.allianceText">Explore our flight-simulation alliance and discover the airlines that bring our community together.</p><a class="alliance-cta" href="#alliance" data-i18n="redesign.allianceLink">Discover Star Alliance →</a></div>
+          <div class="alliance-type" aria-hidden="true">STAR<br>ALLIANCE<span>✦</span></div>
+        </div>
+      </section>
     </section>
 
-    <!-- NAVIGATION -->
-    <nav class="nav-strip" aria-label="Main navigation">
-      <a href="#home" data-nav="home"
-        data-i18n="nav.home" aria-current="page">Home</a>
 
-      <a href="#miles" data-nav="miles"
-        data-i18n="nav.miles">Miles &amp; More</a>
-
-      <a href="#atc24" data-nav="atc24"
-        data-i18n="nav.atc24">ATC24</a>
-
-      <a href="#events" data-nav="events"
-        data-i18n="nav.events">Event Flights</a>
-
-      <a href="#academy" data-nav="academy"
-        data-i18n="nav.academy">Academy</a>
-
-      <a href="#alliance" data-nav="alliance">Star Alliance</a>
-      <a href="#admin" data-nav="admin"
-        id="adminNavLink" class="hidden"
-        data-i18n="nav.admin">Admin</a>
-    </nav>
 
     <div id="message" class="message hidden"
       role="status" aria-live="polite"></div>
 
-    <section id="alliance" class="view alliance"><header><h1>Star Alliance</h1><p data-i18n="all.tag"></p></header><div class="alliance-copy"><article><h2 data-i18n="all.h0"></h2><p data-i18n="all.b0"></p></article><article><h2 data-i18n="all.h1"></h2><p data-i18n="all.b1"></p></article><article><h2 data-i18n="all.h2"></h2><p data-i18n="all.b2"></p></article><article><h2 data-i18n="all.h3"></h2><p data-i18n="all.b3"></p></article></div><p class="alliance-close" data-i18n="all.end"></p><section><h2 data-i18n="all.members"></h2><div id="partnerDirectory" aria-live="polite"></div></section><a class="btn btn-secondary" href="https://discord.gg/eMnzs4ZS5N">Star Alliance Discord ↗</a></section>
+    <section id="alliance" class="view alliance"><a class="alliance-back" href="#home" aria-label="Back to Austrian Flight Operations"><span aria-hidden="true">←</span><span class="sr-only" data-i18n="redesign.back">Back to Austrian Flight Operations</span></a><header><p class="alliance-context" data-i18n="redesign.allianceContext">Flight simulation alliance</p><h1>Star Alliance</h1><p data-i18n="all.tag"></p></header><div class="alliance-copy"><article><h2 data-i18n="all.h0"></h2><p data-i18n="all.b0"></p></article><article><h2 data-i18n="all.h1"></h2><p data-i18n="all.b1"></p></article><article><h2 data-i18n="all.h2"></h2><p data-i18n="all.b2"></p></article><article><h2 data-i18n="all.h3"></h2><p data-i18n="all.b3"></p></article></div><p class="alliance-close" data-i18n="all.end"></p><section><h2 data-i18n="all.members"></h2><div id="partnerDirectory" aria-live="polite"></div></section><a class="btn btn-secondary" href="https://discord.gg/eMnzs4ZS5N">Star Alliance Discord ↗</a></section>
 <!-- MILES & MORE -->
     <section id="miles" class="section view"
       aria-labelledby="milesHeading">
@@ -449,7 +480,7 @@
             data-i18n="admin.tabInstructors">
             Instructors
           </button>
-        <button class="btn btn-secondary" type="button" data-admin-target="releaseSettings" data-i18n="releaseSettings">Season & admissions</button><button class="btn btn-secondary" type="button" data-admin-target="partnerAdmin" data-i18n="partnerAdmin">Star Alliance Partners</button></nav><section class="admin-tab-panel" id="releaseSettings"><h3 data-i18n="releaseSettings">Season & admissions</h3><label class="field"><span data-i18n="christmas">Christmas theme</span><input type="checkbox" id="christmasSwitch"></label><label class="field"><span data-i18n="academy.categoryAtc24"></span><select data-intake="atc24_pilot"><option value="open" data-i18n="state.open">Applications open</option><option value="limited" data-i18n="state.limited">Only a few spots left</option><option value="closed" data-i18n="state.closed">Applications closed</option></select></label><label class="field"><span data-i18n="academy.categoryEvent"></span><select data-intake="event_pilot"><option value="open" data-i18n="state.open">Applications open</option><option value="limited" data-i18n="state.limited">Only a few spots left</option><option value="closed" data-i18n="state.closed">Applications closed</option></select></label><label class="field"><span data-i18n="academy.categoryAtc"></span><select data-intake="atc"><option value="open" data-i18n="state.open">Applications open</option><option value="limited" data-i18n="state.limited">Only a few spots left</option><option value="closed" data-i18n="state.closed">Applications closed</option></select></label></section><section class="admin-tab-panel" id="partnerAdmin"><h3 data-i18n="partnerAdmin">Star Alliance Partners</h3><form id="partnerForm" class="admin-form"><label class="field"><span data-i18n="partner.name">Airline name</span><input name="name" required maxlength="100"></label><label class="field"><span data-i18n="partner.invite">Discord invite</span><input name="invite" required type="url"></label><label class="field"><span data-i18n="partner.logo">Logo URL</span><input name="logo" required type="url"></label><label class="field"><span data-i18n="partner.en">Description · English</span><input name="en" required maxlength="1000"></label><label class="field"><span data-i18n="partner.de">Description · German</span><input name="de" maxlength="1000"></label><label class="field"><span data-i18n="partner.fr">Description · French</span><input name="fr" maxlength="1000"></label><label class="field"><span data-i18n="partner.position">Display order</span><input name="position" required type="number" value="0"></label><label class="field"><span data-i18n="partner.visible">Published</span><input name="visible" type="checkbox" checked></label><button class="btn btn-secondary" type="button" id="previewPartner" data-i18n="preview">Preview</button><button class="btn btn-secondary" type="submit" data-i18n="save">Save</button><button class="btn btn-secondary" type="reset" data-i18n="reset">Clear form</button></form><div id="partnerPreview"></div><div id="partnerList"></div></section>
+        <button class="admin-tab" type="button" aria-selected="false" data-admin-target="releaseSettings" data-i18n="releaseSettings">Season & admissions</button><button class="admin-tab" type="button" aria-selected="false" data-admin-target="partnerAdmin" data-i18n="partnerAdmin">Star Alliance Partners</button></nav><section class="admin-tab-panel" id="releaseSettings"><h3 data-i18n="releaseSettings">Season & admissions</h3><label class="field"><span data-i18n="christmas">Christmas theme</span><input type="checkbox" id="christmasSwitch"></label><label class="field"><span data-i18n="academy.categoryAtc24"></span><select data-intake="atc24_pilot"><option value="open" data-i18n="state.open">Applications open</option><option value="limited" data-i18n="state.limited">Only a few spots left</option><option value="closed" data-i18n="state.closed">Applications closed</option></select></label><label class="field"><span data-i18n="academy.categoryEvent"></span><select data-intake="event_pilot"><option value="open" data-i18n="state.open">Applications open</option><option value="limited" data-i18n="state.limited">Only a few spots left</option><option value="closed" data-i18n="state.closed">Applications closed</option></select></label><label class="field"><span data-i18n="academy.categoryAtc"></span><select data-intake="atc"><option value="open" data-i18n="state.open">Applications open</option><option value="limited" data-i18n="state.limited">Only a few spots left</option><option value="closed" data-i18n="state.closed">Applications closed</option></select></label></section><section class="admin-tab-panel" id="partnerAdmin"><h3 data-i18n="partnerAdmin">Star Alliance Partners</h3><form id="partnerForm" class="admin-form"><label class="field"><span data-i18n="partner.name">Airline name</span><input name="name" required maxlength="100"></label><label class="field"><span data-i18n="partner.invite">Discord invite</span><input name="invite" required type="url"></label><label class="field"><span data-i18n="partner.logo">Logo URL</span><input name="logo" required type="url"></label><label class="field"><span data-i18n="partner.en">Description · English</span><input name="en" required maxlength="1000"></label><label class="field"><span data-i18n="partner.de">Description · German</span><input name="de" maxlength="1000"></label><label class="field"><span data-i18n="partner.fr">Description · French</span><input name="fr" maxlength="1000"></label><label class="field"><span data-i18n="partner.position">Display order</span><input name="position" required type="number" value="0"></label><label class="field"><span data-i18n="partner.visible">Published</span><input name="visible" type="checkbox" checked></label><button class="btn btn-secondary" type="button" id="previewPartner" data-i18n="preview">Preview</button><button class="btn btn-secondary" type="submit" data-i18n="save">Save</button><button class="btn btn-secondary" type="reset" data-i18n="reset">Clear form</button></form><div id="partnerPreview"></div><div id="partnerList"></div></section>
 
         <!-- ADMIN ATC24 -->
         <div id="adminPanel"
@@ -1083,6 +1114,7 @@
           view = "home";
         }
 
+        document.documentElement.dataset.view = view;
         document.querySelectorAll(".view")
           .forEach(section => {
             section.classList.toggle(
@@ -1255,10 +1287,7 @@
             !allowed
           );
 
-          if (
-            !allowed &&
-            location.hash === "#admin"
-          ) {
+          if (location.hash === "#admin") {
             showView();
           }
         };
