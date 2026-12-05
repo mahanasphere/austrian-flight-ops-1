@@ -30,7 +30,7 @@
     const seasonal = christmas && location.hash !== "#alliance";
     document.documentElement.classList.toggle("winter", seasonal);
     document.querySelector(".brand-logo").src = seasonal
-      ? "assets/christmas-logo.webp"
+      ? "assets/christmas-logo-transparent.svg"
       : "assets/austrian-logo.png";
     byId("christmasSwitch").checked = christmas;
   }
