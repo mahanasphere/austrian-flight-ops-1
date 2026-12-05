@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 12 300 294" role="img" aria-label="Star Alliance">
+  <g stroke="none">
+    <path fill="#e5e5e5" d="M300 17 226 96 278 78Z"/>
+    <path fill="#a3a7ad" d="M300 17 278 78 329 122Z"/>
+    <path fill="#44464a" d="M226 96 329 122 278 78Z"/>
+    <path fill="#a3a7ad" d="M348 77 443 126 380 129Z"/>
+    <path fill="#d8dadc" d="M348 77 380 129 355 186Z"/>
+    <path fill="#44464a" d="M443 126 355 186 380 129Z"/>
+    <path fill="#e2e2e2" d="M156 125 263 125 208 158Z"/>
+    <path fill="#a3a7ad" d="M156 125 208 158 207 221Z"/>
+    <path fill="#44464a" d="M263 125 207 221 208 158Z"/>
+    <path fill="#e5e7e7" d="M248 195 211 300 255 260Z"/>
+    <path fill="#aaaeb4" d="M248 195 255 260 314 280Z"/>
+    <path fill="#44464a" d="M211 300 314 280 255 260Z"/>
+    <path fill="#ececec" d="M307 232 402 192 366 238Z"/>
+    <path fill="#a3a7ad" d="M402 192 392 297 366 238Z"/>
+    <path fill="#44464a" d="M307 232 392 297 366 238Z"/>
+  </g>
+</svg>
