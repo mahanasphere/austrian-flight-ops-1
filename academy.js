@@ -133,7 +133,6 @@
         const id = String(
             discord?.identity_data?.provider_id ||
             discord?.identity_data?.sub ||
-            user.user_metadata?.provider_id ||
             ""
         );
 
@@ -370,8 +369,7 @@
 
         const rows = reviewApplications.filter(
             item =>
-                filter === "all" ||
-                item.status === filter
+                (filter === "all" || item.status === filter) && (!el("reviewCategory").value || item.application_type === el("reviewCategory").value)
         );
 
         if (!rows.length) {
@@ -613,8 +611,12 @@
         const motivation =
             el("academyMotivation")?.value.trim() || "";
 
-        const experience =
-            el("academyExperience")?.value.trim() || "";
+        if (!el("academyApplicationForm").reportValidity()) return;
+        const experience = [
+            el("academyExperience").value.trim(),
+            el("availabilityAnswer").value.trim(),
+            el("scenarioAnswer").value.trim()
+        ].join("\n\n");
 
         if (
             !Object.hasOwn(TYPE_KEYS, category) ||
@@ -632,9 +634,11 @@
         try {
             const { data, error } =
                 await supabaseClient.rpc(
-                    "submit_academy_application",
+                    "apply_academy_v13",
                     {
-                        p_application_type: category,
+                        p_category: category,
+                        p_dm: el("decisionDm").checked,
+                        p_language: document.documentElement.lang,
                         p_motivation: motivation,
                         p_experience: experience || null
                     }
@@ -649,6 +653,7 @@
             }
 
             el("academyApplicationForm")?.reset();
+            el("applyPanel").hidden = true;
 
             showMessage(
                 "academy.submitted",
@@ -2985,7 +2990,7 @@
             $("academyAdminStatusFilter")?.value || "all";
 
         const visible = adminRows.filter(item =>
-            filter === "all" || item.status === filter
+            (filter === "all" || item.status === filter) && (!$("reviewCategory").value || item.application_type === $("reviewCategory").value)
         );
 
         const cards = [...board.querySelectorAll(

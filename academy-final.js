@@ -24,6 +24,7 @@
   let applications = [];
   let trainings = [];
   let qualifications = [];
+  let exams = [];
   let adminQualifications = [];
   let admin = false;
   let busy = false;
@@ -88,6 +89,20 @@
             )}</p>`
       }
     `;
+    if (exams.length) {
+      const heading = document.createElement("h3");
+      heading.textContent = tr("Examination results","Prüfungsergebnisse","Résultats des examens");
+      box.append(heading);
+      for (const exam of exams) {
+        const line = document.createElement("p");
+        line.textContent = [
+          names[exam.application_type],
+          new Date(exam.examined_at).toLocaleDateString(document.documentElement.lang),
+          exam.passed ? tr("Passed","Bestanden","Réussi") : tr("Failed","Nicht bestanden","Échoué")
+        ].join(" · ");
+        box.append(line);
+      }
+    }
   }
 
   function renderAdmin() {
@@ -183,13 +198,25 @@
           </select>
         </div>
 
+        <label class="field full">
+          <span>${tr("Assessment method","Prüfungsform","Modalité d’évaluation")}</span>
+          <select id="examMethod">
+            <option>${tr("Oral question","Mündliche Frage","Question orale")}</option>
+            <option>${tr("Operational scenario","Verfahrensaufgabe","Mise en situation")}</option>
+            <option>${tr("Practical demonstration","Praktische Übung","Exercice pratique")}</option>
+          </select>
+        </label>
+        <label class="field full"><span>${tr("Question or task","Frage oder Aufgabe","Question ou consigne")}</span>
+          <textarea id="examPrompt" maxlength="250" required></textarea></label>
+        <label class="field full"><span>${tr("Answer or observed performance","Antwort oder beobachtete Leistung","Réponse ou prestation observée")}</span>
+          <textarea id="examEvidence" maxlength="300" required></textarea></label>
         <div class="field full">
           <label for="examNotes">${tr(
             "Examiner's notes",
             "Anmerkungen des Prüfers",
             "Notes de l'examinateur"
           )}</label>
-          <textarea id="examNotes" maxlength="1000"></textarea>
+          <textarea id="examNotes" maxlength="350"></textarea>
         </div>
 
         <div class="full">
@@ -268,6 +295,7 @@
       applications = [];
       trainings = [];
       qualifications = [];
+      exams = [];
       adminQualifications = [];
       admin = false;
       if (version === generation) {
@@ -277,7 +305,7 @@
       return;
     }
 
-    const [own, app, training, qual] =
+    const [own, app, training, qual, results] =
       await Promise.all([
         supabaseClient.rpc(
           "list_my_academy_qualifications"
@@ -290,7 +318,10 @@
         ),
         supabaseClient.rpc(
           "list_academy_qualifications_admin"
-        )
+        ),
+        supabaseClient.from("academy_exams")
+          .select("application_type,passed,examined_at").eq("user_id",user.id)
+          .order("examined_at",{ascending:false})
       ]);
 
     if (version !== generation) return;
@@ -299,6 +330,7 @@
     if (training.error) console.error(training.error);
 
     qualifications = own.data || [];
+    exams = results.data || [];
     trainings = training.data || [];
 
     admin = !app.error && !qual.error;
@@ -317,7 +349,7 @@
     const applicationId = $("examApplication")?.value;
     const trainingId = $("examTraining")?.value;
     const passed = $("examResult")?.value === "pass";
-    const notes = $("examNotes")?.value || "";
+    const notes = ["examMethod","examPrompt","examEvidence","examNotes"].map(id => $(id).value.trim()).filter(Boolean).join("\n");
 
     if (!applicationId || !trainingId) return;
 

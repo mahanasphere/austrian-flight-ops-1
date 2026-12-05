@@ -311,8 +311,6 @@ function discordId(user = currentUser) {
     return String(
         identity?.identity_data?.provider_id ||
         identity?.identity_data?.sub ||
-        user?.user_metadata?.provider_id ||
-        user?.user_metadata?.sub ||
         ""
     );
 }
@@ -727,6 +725,7 @@ async function loadFlights() {
         await supabaseClient
             .from("flights")
             .select("*")
+            .eq("archived", false)
             .order(
                 "scheduled_departure",
                 { ascending: true }
@@ -1265,6 +1264,7 @@ async function loadAdminFlights() {
         await supabaseClient
             .from("flights")
             .select("*")
+            .eq("archived", false)
             .order(
                 "scheduled_departure",
                 { ascending: false }
@@ -1330,6 +1330,8 @@ async function loadAdminFlights() {
             </button>
         `;
 
+        if (flight.claimed_by || flight.status !== "available") row.querySelector(".btn-danger")?.remove();
+        document.dispatchEvent(new CustomEvent("afo-flight-row", {detail:{row,flight}}));
         board.appendChild(row);
     }
 }
@@ -1354,7 +1356,7 @@ async function deleteFlight(id) {
         await supabaseClient
             .from("flights")
             .delete()
-            .eq("id", id);
+            .eq("id", id).eq("status","available").is("claimed_by",null).select("id").single();
 
     if (error) {
         return msg(
@@ -2418,6 +2420,7 @@ function updateAdminUI() {
         !allowed
     );
 
+    document.dispatchEvent(new Event("afo-admin-change"));
     if (allowed) {
         loadAdminFlights();
         loadAdminEvents();
