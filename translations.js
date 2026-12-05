@@ -16,6 +16,22 @@
   "use strict";
 
   const rows = [
+    ["redesign.eyebrow","YOUR JOURNEY STARTS HERE","HIER BEGINNT DEINE REISE","VOTRE VOYAGE COMMENCE ICI"],
+    ["redesign.title","Discover a world of flying.","Entdecke die Welt des Fliegens.","Découvrez le plaisir de voler."],
+    ["redesign.intro","From your first flight to your next destination, explore our flight operations and make every journey count.","Vom ersten Flug bis zum nächsten Reiseziel: Entdecke unsere Angebote und mach jede Reise zu einem besonderen Erlebnis.","De votre premier vol à votre prochaine destination, découvrez nos opérations aériennes et profitez de chaque voyage."],
+    ["redesign.atcTitle","Scheduled flights","Linienflüge","Vols réguliers"],
+    ["redesign.atcText","Explore available routes and claim your next ATC24 flight.","Entdecke verfügbare Strecken und übernimm deinen nächsten ATC24-Flug.","Découvrez les lignes disponibles et choisissez votre prochain vol ATC24."],
+    ["redesign.eventTitle","Fly together","Gemeinsam abheben","Voler ensemble"],
+    ["redesign.eventText","Discover special events and share the skies with our community.","Erlebe besondere Events und teile die Freude am Fliegen mit unserer Community.","Participez à nos événements et partagez votre passion du vol avec notre communauté."],
+    ["redesign.milesText","Follow your progress and discover the next step in your pilot career.","Verfolge deinen Fortschritt und entdecke die nächste Stufe deiner Pilotenkarriere.","Suivez votre progression et découvrez la prochaine étape de votre parcours de pilote."],
+    ["redesign.academyTitle","Your next chapter in aviation.","Dein nächstes Kapitel in der Luftfahrt.","Un nouveau chapitre dans l’aviation."],
+    ["redesign.academyText","Develop your skills, gain qualifications and find the role that suits you — in the cockpit or on the ground.","Erweitere dein Können, erwirb Qualifikationen und finde die passende Aufgabe – im Cockpit oder in der Flugsicherung.","Développez vos compétences, obtenez des qualifications et trouvez votre place, aux commandes ou au contrôle aérien."],
+    ["redesign.academyLink","Explore the Academy","Academy entdecken","Découvrir l’Academy"],
+    ["redesign.allianceText","Explore our flight-simulation alliance and discover the airlines that bring our community together.","Entdecke unsere Flugsimulationsallianz und die Airlines, die unsere Community verbinden.","Découvrez notre alliance de simulation aérienne et les compagnies qui rassemblent notre communauté."],
+    ["redesign.allianceLink","Discover Star Alliance →","Star Alliance entdecken →","Découvrir Star Alliance →"],
+    ["redesign.back","Back to Austrian Flight Operations","Zurück zu Austrian Flight Operations","Retour à Austrian Flight Operations"],
+    ["redesign.allianceContext","Flight simulation alliance","Flugsimulationsallianz","Alliance de simulation aérienne"],
+
     ["intake.atc24_pilot", "Fly a clearance, brief your arrival and work with ATC.", "Setze Freigaben um und stimme deinen Anflug mit der Flugsicherung ab.", "Préparez votre arrivée et coordonnez votre approche avec le contrôle."],
     ["intake.event_pilot", "Coordinate with the crew and fly community events.", "Plane mit der Crew und fliege bei unseren Events.", "Rejoignez un équipage pour assurer nos vols événementiels."],
     ["intake.atc", "Guide traffic from first contact to arrival.", "Begleite den Verkehr vom Erstanruf bis zur Landung.", "Guidez les équipages du premier contact à l’atterrissage."],
