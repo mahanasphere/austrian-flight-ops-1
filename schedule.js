@@ -13,6 +13,22 @@
     duration: "duration_minutes",
   };
   const words = {
+    selectFlight: ["Select flight", "Flug auswählen", "Sélectionner le vol"],
+    offset: [
+      "Shift selected departures by minutes (negative for earlier)",
+      "Gewählte Abflüge um Minuten verschieben (negativ für früher)",
+      "Décaler les départs sélectionnés en minutes (valeur négative pour les avancer)",
+    ],
+    shiftPreview: [
+      "Preview time changes",
+      "Zeitänderungen prüfen",
+      "Vérifier les nouveaux horaires",
+    ],
+    shiftSave: [
+      "Apply time changes",
+      "Zeitänderungen speichern",
+      "Appliquer les nouveaux horaires",
+    ],
     duration: [
       "Flight duration (minutes)",
       "Flugdauer (Minuten)",
@@ -77,10 +93,10 @@
   editor.after(box);
   const node = (type, attrs = {}) =>
     Object.assign(document.createElement(type), attrs);
-  const langNodes = [];
+
   function caption(tag, key) {
     const el = node(tag, { textContent: L(key) });
-    langNodes.push([el, key]);
+    el.dataset.scheduleLabel = key;
     return el;
   }
   function label(parent, key, control) {
@@ -218,6 +234,76 @@
       create.disabled = false;
     }
   };
+  const offset = label(
+    box,
+    "offset",
+    node("input", {
+      type: "number",
+      min: -10080,
+      max: 10080,
+      step: 1,
+      value: 30,
+    }),
+  );
+  const changes = node("pre");
+  changes.setAttribute("aria-live", "polite");
+  let proposed = null;
+  function clearShift() {
+    proposed = null;
+    shifts.hidden = true;
+    changes.textContent = "";
+  }
+  function selectedFlights() {
+    return [...document.querySelectorAll("[data-shift-flight]:checked")].map(
+      (input) => ({
+        id: input.value,
+        previous_time: input.dataset.departure,
+        number: input.dataset.number,
+      }),
+    );
+  }
+  btn(box, "shiftPreview", () => {
+    clearShift();
+    const selected = selectedFlights(),
+      minutes = Number(offset.value);
+    if (!selected.length || !minutes || !offset.checkValidity()) invalid();
+    proposed = selected;
+    changes.textContent = selected
+      .map(
+        (r) =>
+          r.number +
+          " · " +
+          localDate(new Date(r.previous_time)) +
+          " → " +
+          localDate(new Date(Date.parse(r.previous_time) + minutes * 60000)),
+      )
+      .join("\n");
+    shifts.hidden = false;
+  });
+  box.append(changes);
+  const shifts = btn(box, "shiftSave", async () => {
+    if (
+      !proposed ||
+      JSON.stringify(proposed) !== JSON.stringify(selectedFlights())
+    ) {
+      clearShift();
+      invalid();
+    }
+    await checked(
+      supabaseClient.rpc("shift_available_flights", {
+        p_flights: proposed.map(({ id, previous_time }) => ({
+          id,
+          previous_time,
+        })),
+        p_minutes: Number(offset.value),
+      }),
+    );
+    clearShift();
+    saved();
+    await Promise.all([loadFlights(), loadAdminFlights()]);
+  });
+  clearShift();
+  offset.oninput = clearShift;
   document.addEventListener("afo-flight-row", (e) => {
     const { row, flight } = e.detail;
     function populate(edit) {
@@ -231,8 +317,15 @@
       get("scheduled").focus();
     }
     btn(row, "duplicate", () => populate(false));
-    if (flight.status === "available" && !flight.claimed_by)
+    if (flight.status === "available" && !flight.claimed_by) {
       btn(row, "edit", () => populate(true));
+      const input = node("input", { type: "checkbox", value: flight.id });
+      input.dataset.shiftFlight = "";
+      input.dataset.departure = flight.scheduled_departure;
+      input.dataset.number = flight.flight_number;
+      input.onchange = clearShift;
+      label(row, "selectFlight", input);
+    }
   });
   const templates = label(box, "templates", node("select"));
   const name = label(box, "template", node("input", { maxLength: 100 }));
@@ -266,18 +359,16 @@
     )
       invalid();
     await checked(
-      supabaseClient
-        .from("flight_templates")
-        .upsert(
-          {
-            name: name.value.trim(),
-            departure: val("departure"),
-            arrival: val("arrival"),
-            aircraft: val("aircraft"),
-            minutes: Number(duration.value),
-          },
-          { onConflict: "name" },
-        ),
+      supabaseClient.from("flight_templates").upsert(
+        {
+          name: name.value.trim(),
+          departure: val("departure"),
+          arrival: val("arrival"),
+          aircraft: val("aircraft"),
+          minutes: Number(duration.value),
+        },
+        { onConflict: "name" },
+      ),
     );
     await refreshTemplates();
     saved();
@@ -512,7 +603,9 @@
     true,
   );
   document.addEventListener("afo-language-change", () => {
-    langNodes.forEach(([el, key]) => (el.textContent = L(key)));
+    document.querySelectorAll("[data-schedule-label]").forEach((el) => {
+      el.textContent = L(el.dataset.scheduleLabel);
+    });
     weekdayNames();
   });
   document.addEventListener("afo-admin-change", reloadAdmin);
