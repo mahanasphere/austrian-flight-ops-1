@@ -1738,3 +1738,43 @@ html[data-view="alliance"] .footer{background:#121416;color:#d8d8d4;border-color
 }
 @media(max-width:480px){.home-feature{grid-template-columns:28px 1fr auto;gap:12px}.hero-actions{gap:8px}.header-inner{padding-inline:13px}.home-wrap h2{font-size:2.1rem}}
 @media(prefers-reduced-motion:reduce){.home-feature:hover{padding-left:0}}
+
+/* Integrated masthead and alliance identity */
+:root{--masthead-height:132px}
+.site-masthead{position:relative;z-index:110;min-width:0}
+.site-masthead .site-header{position:relative;top:auto}
+.nav-strip a[data-nav="alliance"]{gap:9px}
+.nav-alliance-logo{display:block;width:24px;height:24px;object-fit:contain;flex:0 0 24px}
+.alliance-type{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.alliance-symbol{display:block;width:clamp(110px,13vw,180px);height:auto;object-fit:contain;filter:drop-shadow(0 0 1px #ffffff50)}
+.alliance-type .alliance-wordmark{display:block;font:400 clamp(1.7rem,3vw,3rem)/1.05 Georgia,serif;letter-spacing:.13em;text-align:center;color:#e8e5de;margin:0}
+.alliance-heading{display:flex;align-items:center;gap:clamp(24px,4vw,55px);flex-wrap:wrap}
+.alliance-heading h1{margin:.35em 0}
+#alliance .alliance-heading .alliance-symbol{width:clamp(88px,11vw,150px)}
+html[data-view="alliance"] .site-masthead{display:none}
+
+/* Both header rows are transparent and over the actual hero image on Home.
+   The grid overlay leaves document flow intact; other routes retain normal surfaces. */
+html[data-view="home"] body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+html[data-view="home"] .site-masthead{grid-row:1;grid-column:1;align-self:start;background:linear-gradient(180deg,rgba(8,19,32,.88),rgba(8,19,32,.54) 70%,transparent)}
+html[data-view="home"] .main{grid-row:1;grid-column:1;min-width:0}
+html[data-view="home"] .footer{grid-row:2;grid-column:1}
+html[data-view="home"] .site-header,html[data-view="home"] .nav-strip{background:transparent;box-shadow:none;border:0}
+html[data-view="home"] .site-header .brand,html[data-view="home"] .site-header .brand-title,html[data-view="home"] .site-header .brand-subtitle,html[data-view="home"] .nav-strip a{color:white}
+html[data-view="home"] .nav-strip a:hover{background:#ffffff16}
+html[data-view="home"] .nav-strip a[aria-current="page"]{color:white;border-bottom-color:#fff;background:transparent}
+html[data-view="home"] .nav-alliance-logo{filter:drop-shadow(0 0 1px #ffffff80)}
+html[data-view="home"] .header-right .user-pill,html[data-view="home"] .header-right .icon-button,html[data-view="home"] #logoutButton{background:rgba(13,28,45,.62);color:white;border-color:#ffffff38}
+html[data-view="home"] #home .hero{min-height:max(480px,44vw,calc(var(--masthead-height) + 360px));}
+html[data-view="home"] #home .hero-content{padding-top:calc(var(--masthead-height) + clamp(24px,4vw,76px));padding-bottom:clamp(32px,5vw,76px)}
+html[data-view="home"].winter #home .hero{aspect-ratio:auto;min-height:max(34.81vw,calc(var(--masthead-height) + 330px));background-size:cover,cover;background-position:center,right center}
+html[data-view="home"].winter #home .hero-content{padding-top:calc(var(--masthead-height) + 24px);padding-bottom:34px}
+@media(max-width:850px){
+  html[data-view="home"] .site-masthead{background:linear-gradient(180deg,rgba(8,19,32,.9),rgba(8,19,32,.62) 72%,transparent)}
+  html[data-view="home"].winter #home .hero{display:block;background:#112940;min-height:0}
+  html[data-view="home"].winter #home .hero:before{display:block;content:"";aspect-ratio:auto;height:max(290px,calc(var(--masthead-height) + 150px));background:url("assets/christmas-aircraft.webp") right center/cover no-repeat}
+  html[data-view="home"].winter #home .hero-content{padding:26px var(--gutter) 40px}
+  .alliance-type{align-items:flex-start}
+  .alliance-type .alliance-wordmark{text-align:left}
+}
+@media(max-width:420px){html[data-view="home"] .header-inner{padding-inline:10px;gap:8px} .nav-alliance-logo{width:20px;height:20px;flex-basis:20px}}
