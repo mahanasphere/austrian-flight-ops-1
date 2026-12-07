@@ -1778,3 +1778,29 @@ html[data-view="home"].winter #home .hero-content{padding-top:calc(var(--masthea
   .alliance-type .alliance-wordmark{text-align:left}
 }
 @media(max-width:420px){html[data-view="home"] .header-inner{padding-inline:10px;gap:8px} .nav-alliance-logo{width:20px;height:20px;flex-basis:20px}}
+
+/* Release settings: accessible controls, separated sections and responsive layout */
+#releaseSettings{max-width:880px}
+#releaseSettings>h3{margin:0 0 24px;font-size:1.55rem;font-weight:720}
+#releaseSettings .release-setting-group{margin:0 0 28px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+#releaseSettings .release-setting-group h4{margin:0;padding:16px 22px;font-size:.81rem;letter-spacing:.045em;font-weight:750;color:var(--muted);background:var(--surface-alt);border-bottom:1px solid var(--line)}
+#releaseSettings label.release-setting-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 22px;margin:0;max-width:none;min-width:0;border-bottom:1px solid var(--line)}
+#releaseSettings label.release-setting-row:last-child{border-bottom:0}
+#releaseSettings .release-setting-copy{display:grid;gap:5px;flex:1;min-width:0}
+#releaseSettings .release-setting-copy strong,#releaseSettings .release-setting-name{font-size:.98rem;font-weight:650;color:var(--ink)}
+#releaseSettings .release-setting-copy small{color:var(--muted);font-size:.83rem;font-weight:400;line-height:1.55}
+#releaseSettings .release-toggle-row{cursor:pointer}
+.release-toggle{display:inline-flex;position:relative;flex:0 0 52px;width:52px;height:30px}
+.release-toggle input{position:absolute;inset:0;z-index:2;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.release-toggle-track{position:absolute;inset:0;border-radius:20px;background:#737e8b;transition:background .18s ease;pointer-events:none}
+.release-toggle-track::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0003;transition:transform .18s ease}
+.release-toggle input:checked+.release-toggle-track{background:var(--red)}
+.release-toggle input:checked+.release-toggle-track::after{transform:translateX(22px)}
+.release-toggle input:focus-visible+.release-toggle-track{outline:3px solid #167bc3;outline-offset:4px}
+.release-toggle input:disabled{cursor:not-allowed}
+.release-toggle input:disabled+.release-toggle-track{opacity:.5}
+#releaseSettings select{appearance:none;min-height:44px;width:240px;max-width:100%;padding:11px 40px 11px 14px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background-color:var(--surface-alt);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%237b8798' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-position:right 13px center;background-repeat:no-repeat;cursor:pointer;font-size:.9rem;transition:border-color .18s ease}
+#releaseSettings select:hover{border-color:var(--muted)}
+#releaseSettings select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:600px){#releaseSettings .release-setting-group h4{padding:14px 16px}#releaseSettings label.release-setting-row{padding:17px 16px;gap:15px}#releaseSettings label.release-setting-row:not(.release-toggle-row){align-items:stretch;flex-direction:column;gap:9px}#releaseSettings select{width:100%}}
+@media(prefers-reduced-motion:reduce){.release-toggle-track,.release-toggle-track::after,#releaseSettings select{transition:none}}
