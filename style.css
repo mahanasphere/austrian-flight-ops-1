@@ -1804,3 +1804,133 @@ html[data-view="home"].winter #home .hero-content{padding-top:calc(var(--masthea
 #releaseSettings select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media(max-width:600px){#releaseSettings .release-setting-group h4{padding:14px 16px}#releaseSettings label.release-setting-row{padding:17px 16px;gap:15px}#releaseSettings label.release-setting-row:not(.release-toggle-row){align-items:stretch;flex-direction:column;gap:9px}#releaseSettings select{width:100%}}
 @media(prefers-reduced-motion:reduce){.release-toggle-track,.release-toggle-track::after,#releaseSettings select{transition:none}}
+
+/* ATC24 time controls and flight actions – visual polish */
+#flightBoard .flight-card .actions {
+  gap: 8px;
+  align-items: stretch;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+#flightBoard .flight-card .actions > .btn {
+  flex: 1 1 42%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+#flightBoard .flight-card .actions > .btn:only-child {
+  flex-basis: 100%;
+}
+#flightBoard .actions > .btn-secondary,
+#scheduleTools > .btn-secondary {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+}
+#flightBoard .actions > .btn-secondary:not(:disabled):hover,
+#scheduleTools > .btn-secondary:not(:disabled):hover {
+  color: var(--red-text);
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+#flightBoard .actions > .btn-dark {
+  background: var(--red);
+  color: #fff;
+}
+#flightBoard .actions > .btn-dark:not(:disabled):hover {
+  background: var(--red-hover);
+  box-shadow: 0 6px 16px #c7002226;
+}
+#flightBoard .timeline-box {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.8;
+  border-left: 3px solid var(--red);
+}
+
+/* Retain native calendar/clock controls and their existing values. */
+.admin-form input[type="datetime-local"],
+#scheduleTools input[type="date"],
+#trainingEditor input[type="datetime-local"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.admin-form input[type="datetime-local"]:hover,
+#scheduleTools input[type="date"]:hover,
+#trainingEditor input[type="datetime-local"]:hover {
+  border-color: var(--muted);
+}
+.admin-form input[type="datetime-local"]:focus-visible,
+#scheduleTools input[type="date"]:focus-visible,
+#trainingEditor input[type="datetime-local"]:focus-visible {
+  border-color: var(--red);
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+:is(.admin-form, #scheduleTools, #trainingEditor) input:is([type="date"], [type="datetime-local"])::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  background-color: var(--surface-alt);
+}
+
+#scheduleTools > .btn {
+  min-height: 44px;
+  margin: 4px 8px 8px 0;
+  border-radius: 9px;
+  font-weight: 700;
+}
+#scheduleTools > .btn[data-schedule-label="shiftSave"] {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+#scheduleTools > .btn[data-schedule-label="shiftSave"]:not(:disabled):hover {
+  background: var(--red-hover);
+  color: #fff;
+}
+#scheduleTools label:has(> input[type="checkbox"]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 52px;
+  padding: 8px 11px;
+  margin: 4px 5px 4px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+  font-weight: 650;
+}
+#scheduleTools label:has(> input[type="checkbox"]:checked) {
+  border-color: var(--red);
+  color: var(--red-text);
+  background: var(--red-soft);
+}
+#scheduleTools label > input[type="checkbox"] {
+  accent-color: var(--red);
+  margin: 0;
+}
+@media (max-width: 420px) {
+  #scheduleTools > .btn { width: 100%; margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #flightBoard .actions > .btn,
+  #scheduleTools > .btn,
+  .admin-form input[type="datetime-local"] { transition: none; }
+  #flightBoard .actions > .btn:not(:disabled):hover,
+  #scheduleTools > .btn:not(:disabled):hover { transform: none; }
+}
