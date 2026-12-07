@@ -50,6 +50,8 @@
     ["all.end", "Wherever Life Takes You, We're Better Together.", "Wohin das Leben dich führt, gemeinsam reisen wir besser.", "Où que la vie vous mène, allons-y ensemble."],
     ["all.members", "Explore Our Member Airlines", "Unsere Mitgliedsgesellschaften", "Découvrez nos compagnies membres"],
     ["releaseSettings", "Season & admissions", "Saison & Bewerbungen", "Saison et candidatures"],
+    ["allianceSwitch", "Star Alliance visibility", "Star Alliance anzeigen", "Afficher Star Alliance"],
+    ["allianceSwitchHelp", "Show the Star Alliance page, menu item and homepage section to visitors.", "Star-Alliance-Seite, Menüpunkt und Startseitenbereich für Besucher anzeigen.", "Afficher la page Star Alliance, son lien de navigation et sa section d’accueil."],
     ["christmas", "Christmas theme", "Weihnachtsdesign", "Thème de Noël"],
     ["state.open", "Applications open", "Bewerbung offen", "Candidatures ouvertes"],
     ["state.limited", "Only a few spots left", "Nur noch wenige Plätze", "Dernières places"],
