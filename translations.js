@@ -16,6 +16,10 @@
   "use strict";
 
   const rows = [
+    ["redesign.communityEyebrow","OUR COMMUNITY","UNSERE COMMUNITY","NOTRE COMMUNAUTÉ"],
+    ["redesign.communityTitle","Join our community today!","Werde Teil unserer Community!","Rejoignez notre communauté dès aujourd’hui !"],
+    ["redesign.communityText","Meet fellow pilots, stay up to date and be part of our next journey.","Lerne andere Piloten kennen, bleib auf dem Laufenden und begleite uns auf unserer nächsten Reise.","Rencontrez d’autres pilotes, suivez nos actualités et prenez part à notre prochain voyage."],
+    ["redesign.communityLink","Join us on Discord","Tritt unserem Discord bei","Rejoignez-nous sur Discord"],
     ["redesign.eyebrow","YOUR JOURNEY STARTS HERE","HIER BEGINNT DEINE REISE","VOTRE VOYAGE COMMENCE ICI"],
     ["redesign.title","Discover a world of flying.","Entdecke die Welt des Fliegens.","Découvrez le plaisir de voler."],
     ["redesign.intro","From your first flight to your next destination, explore our flight operations and make every journey count.","Vom ersten Flug bis zum nächsten Reiseziel: Entdecke unsere Angebote und mach jede Reise zu einem besonderen Erlebnis.","De votre premier vol à votre prochaine destination, découvrez nos opérations aériennes et profitez de chaque voyage."],
