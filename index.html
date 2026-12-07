@@ -8,7 +8,7 @@
   <title>Austrian Airlines — Flight Operations</title>
   <meta name="description"
     content="Unofficial Austrian Airlines PTFS Flight Operations: ATC24, Event Flights, Miles & More and Academy.">
-  <link rel="stylesheet" href="style.css?v=1.3.0-header-2-restored">
+  <link rel="stylesheet" href="style.css?v=1.3.0-settings-polish">
 </head>
 
 <body>
@@ -482,7 +482,35 @@
             data-i18n="admin.tabInstructors">
             Instructors
           </button>
-        <button class="admin-tab" type="button" aria-selected="false" data-admin-target="releaseSettings" data-i18n="releaseSettings">Season & admissions</button><button class="admin-tab" type="button" aria-selected="false" data-admin-target="partnerAdmin" data-i18n="partnerAdmin">Star Alliance Partners</button></nav><section class="admin-tab-panel" id="releaseSettings"><h3 data-i18n="releaseSettings">Season & admissions</h3><label class="field"><span data-i18n="christmas">Christmas theme</span><input type="checkbox" id="christmasSwitch"></label><label class="field"><span data-i18n="allianceSwitch">Star Alliance visibility</span><input type="checkbox" id="allianceSwitch" disabled><small data-i18n="allianceSwitchHelp">Show the Star Alliance page, menu item and homepage section to visitors.</small></label><label class="field"><span data-i18n="academy.categoryAtc24"></span><select data-intake="atc24_pilot"><option value="open" data-i18n="state.open">Applications open</option><option value="limited" data-i18n="state.limited">Only a few spots left</option><option value="closed" data-i18n="state.closed">Applications closed</option></select></label><label class="field"><span data-i18n="academy.categoryEvent"></span><select data-intake="event_pilot"><option value="open" data-i18n="state.open">Applications open</option><option value="limited" data-i18n="state.limited">Only a few spots left</option><option value="closed" data-i18n="state.closed">Applications closed</option></select></label><label class="field"><span data-i18n="academy.categoryAtc"></span><select data-intake="atc"><option value="open" data-i18n="state.open">Applications open</option><option value="limited" data-i18n="state.limited">Only a few spots left</option><option value="closed" data-i18n="state.closed">Applications closed</option></select></label></section><section class="admin-tab-panel" id="partnerAdmin"><h3 data-i18n="partnerAdmin">Star Alliance Partners</h3><form id="partnerForm" class="admin-form"><label class="field"><span data-i18n="partner.name">Airline name</span><input name="name" required maxlength="100"></label><label class="field"><span data-i18n="partner.invite">Discord invite</span><input name="invite" required type="url"></label><label class="field"><span data-i18n="partner.logo">Logo URL</span><input name="logo" required type="url"></label><label class="field"><span data-i18n="partner.en">Description · English</span><input name="en" required maxlength="1000"></label><label class="field"><span data-i18n="partner.de">Description · German</span><input name="de" maxlength="1000"></label><label class="field"><span data-i18n="partner.fr">Description · French</span><input name="fr" maxlength="1000"></label><label class="field"><span data-i18n="partner.position">Display order</span><input name="position" required type="number" value="0"></label><label class="field"><span data-i18n="partner.visible">Published</span><input name="visible" type="checkbox" checked></label><button class="btn btn-secondary" type="button" id="previewPartner" data-i18n="preview">Preview</button><button class="btn btn-secondary" type="submit" data-i18n="save">Save</button><button class="btn btn-secondary" type="reset" data-i18n="reset">Clear form</button></form><div id="partnerPreview"></div><div id="partnerList"></div></section>
+        <button class="admin-tab" type="button" aria-selected="false" data-admin-target="releaseSettings" data-i18n="releaseSettings">Season & admissions</button><button class="admin-tab" type="button" aria-selected="false" data-admin-target="partnerAdmin" data-i18n="partnerAdmin">Star Alliance Partners</button></nav><section class="admin-tab-panel" id="releaseSettings">
+        <h3 data-i18n="releaseSettings">Season &amp; admissions</h3>
+        <div class="release-setting-group">
+          <h4 data-i18n="release.website">Website appearance &amp; visibility</h4>
+          <label class="release-setting-row release-toggle-row">
+            <span class="release-setting-copy"><strong data-i18n="christmas">Christmas theme</strong><small id="christmasSettingHelp" data-i18n="release.christmasHelp">Enable the seasonal logo and winter aircraft background.</small></span>
+            <span class="release-toggle"><input type="checkbox" role="switch" id="christmasSwitch" aria-label="Christmas theme" aria-describedby="christmasSettingHelp"><span class="release-toggle-track" aria-hidden="true"></span></span>
+          </label>
+          <label class="release-setting-row release-toggle-row">
+            <span class="release-setting-copy"><strong data-i18n="allianceSwitch">Star Alliance visibility</strong><small id="allianceSettingHelp" data-i18n="allianceSwitchHelp">Show the Star Alliance page, menu item and homepage section to visitors.</small></span>
+            <span class="release-toggle"><input type="checkbox" role="switch" id="allianceSwitch" disabled aria-label="Star Alliance visibility" aria-describedby="allianceSettingHelp"><span class="release-toggle-track" aria-hidden="true"></span></span>
+          </label>
+        </div>
+        <div class="release-setting-group">
+          <h4 data-i18n="release.admissions">Academy applications</h4>
+          <label class="release-setting-row">
+            <span class="release-setting-name" data-i18n="academy.categoryAtc24">ATC24 Pilot</span>
+            <select data-intake="atc24_pilot"><option value="open" data-i18n="state.open">Applications open</option><option value="limited" data-i18n="state.limited">Only a few spots left</option><option value="closed" data-i18n="state.closed">Applications closed</option></select>
+          </label>
+          <label class="release-setting-row">
+            <span class="release-setting-name" data-i18n="academy.categoryEvent">Event Flight Pilot</span>
+            <select data-intake="event_pilot"><option value="open" data-i18n="state.open">Applications open</option><option value="limited" data-i18n="state.limited">Only a few spots left</option><option value="closed" data-i18n="state.closed">Applications closed</option></select>
+          </label>
+          <label class="release-setting-row">
+            <span class="release-setting-name" data-i18n="academy.categoryAtc">Air Traffic Controller (ATC)</span>
+            <select data-intake="atc"><option value="open" data-i18n="state.open">Applications open</option><option value="limited" data-i18n="state.limited">Only a few spots left</option><option value="closed" data-i18n="state.closed">Applications closed</option></select>
+          </label>
+        </div>
+      </section><section class="admin-tab-panel" id="partnerAdmin"><h3 data-i18n="partnerAdmin">Star Alliance Partners</h3><form id="partnerForm" class="admin-form"><label class="field"><span data-i18n="partner.name">Airline name</span><input name="name" required maxlength="100"></label><label class="field"><span data-i18n="partner.invite">Discord invite</span><input name="invite" required type="url"></label><label class="field"><span data-i18n="partner.logo">Logo URL</span><input name="logo" required type="url"></label><label class="field"><span data-i18n="partner.en">Description · English</span><input name="en" required maxlength="1000"></label><label class="field"><span data-i18n="partner.de">Description · German</span><input name="de" maxlength="1000"></label><label class="field"><span data-i18n="partner.fr">Description · French</span><input name="fr" maxlength="1000"></label><label class="field"><span data-i18n="partner.position">Display order</span><input name="position" required type="number" value="0"></label><label class="field"><span data-i18n="partner.visible">Published</span><input name="visible" type="checkbox" checked></label><button class="btn btn-secondary" type="button" id="previewPartner" data-i18n="preview">Preview</button><button class="btn btn-secondary" type="submit" data-i18n="save">Save</button><button class="btn btn-secondary" type="reset" data-i18n="reset">Clear form</button></form><div id="partnerPreview"></div><div id="partnerList"></div></section>
 
         <!-- ADMIN ATC24 -->
         <div id="adminPanel"
@@ -1066,7 +1094,7 @@
 
   <!-- SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="translations.js?v=1.3.0-alliance-switch"></script>
+  <script src="translations.js?v=1.3.0-settings-polish"></script>
   <script src="app.js"></script>
   <script src="academy.js"></script>
   <script src="academy-final.js"></script>
