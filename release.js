@@ -23,16 +23,33 @@
   let partners = [],
     intake = {},
     christmas = false,
+    allianceEnabled = false,
+    allianceReady = false,
+    allianceSaving = false,
     editing = null,
     version = 0,
     partnerError = false;
   function toggleTheme() {
-    const seasonal = christmas && location.hash !== "#alliance";
+    const seasonal = christmas && !(allianceEnabled && location.hash === "#alliance");
     document.documentElement.classList.toggle("winter", seasonal);
     document.querySelector(".brand-logo").src = seasonal
       ? "assets/christmas-logo-transparent.svg"
       : "assets/austrian-logo.png";
     byId("christmasSwitch").checked = christmas;
+  }
+  function applyAllianceVisibility() {
+    const previous = document.documentElement.dataset.allianceEnabled === "true";
+    document.documentElement.dataset.allianceEnabled = String(allianceEnabled);
+    document.querySelectorAll("[data-alliance-public]").forEach(el => { el.hidden = !allianceEnabled; });
+    const control = byId("allianceSwitch");
+    control.checked = allianceEnabled;
+    control.disabled = !allianceReady || allianceSaving || !admin();
+    if (!allianceEnabled && location.hash === "#alliance" && allianceReady) {
+      history.replaceState(null, "", "#home");
+      window.AFO_UI?.showView();
+    } else if (previous !== allianceEnabled && location.hash === "#alliance") {
+      window.AFO_UI?.showView();
+    }
   }
   function applyCategory(category) {
     const open = ["open", "limited"].includes(intake[category]);
@@ -236,7 +253,7 @@
     directory.replaceChildren();
     list.replaceChildren();
     for (const partner of partners) {
-      if (partner.visible) directory.append(publicPartnerCard(partner));
+      if (allianceEnabled && partner.visible) directory.append(publicPartnerCard(partner));
       if (!admin()) continue;
       const row = card(partner);
       for (const [caption, action] of [
@@ -294,7 +311,7 @@
     const [theme, categories, directory] = await Promise.all([
       supabaseClient
         .from("site_season")
-        .select("christmas")
+        .select("christmas,alliance_enabled")
         .eq("id", true)
         .single(),
       supabaseClient.from("academy_intake").select("*"),
@@ -306,6 +323,9 @@
     ]);
     if (req !== version) return;
     if (theme.data) christmas = theme.data.christmas;
+    allianceReady = !theme.error && !!theme.data;
+    allianceEnabled = allianceReady && theme.data.alliance_enabled === true;
+    applyAllianceVisibility();
     intake = Object.fromEntries(
       (categories.data || []).map((x) => [x.category, x.availability]),
     );
@@ -337,6 +357,23 @@
     applyCategory(e.target.value);
   byId("reviewCategory").onchange = () =>
     byId("academyAdminStatusFilter").dispatchEvent(new Event("change"));
+  byId("allianceSwitch").onchange = async (e) => {
+    if (!admin() || !allianceReady || allianceSaving) return;
+    const enabled = e.target.checked;
+    allianceSaving = true;
+    applyAllianceVisibility();
+    try {
+      await change(supabaseClient.from("site_season")
+        .update({ alliance_enabled: enabled })
+        .eq("id", true).select("id").single());
+    } catch (error) {
+      msg(error.message || String(error), "error");
+      await refresh();
+    } finally {
+      allianceSaving = false;
+      applyAllianceVisibility();
+    }
+  };
   byId("christmasSwitch").onchange = (e) =>
     change(
       supabaseClient
@@ -405,5 +442,16 @@
     refresh();
   });
   window.addEventListener("focus", refresh);
+  // Check visibility without redrawing active forms or directories unnecessarily.
+  setInterval(async () => {
+    if (document.hidden || allianceSaving) return;
+    try {
+      const result = await supabaseClient.from("site_season")
+        .select("alliance_enabled").eq("id", true).single();
+      if (allianceSaving) return;
+      const next = !result.error && result.data?.alliance_enabled === true;
+      if (next !== allianceEnabled || allianceReady !== (!result.error && !!result.data)) await refresh();
+    } catch (error) { console.error(error); }
+  }, 60000);
   refresh();
 })();
